@@ -1,6 +1,5 @@
 {
-  buildGoModule,
-  go_1_27,
+  buildGo127Module,
   lib,
   fetchFromGitHub,
 }:
@@ -9,10 +8,10 @@ let
   version = "1.0.0-rc.2";
 in
 
-buildGoModule {
+# Wings releases require Go 1.27.4; nixos-26.05's default builder uses Go 1.26.
+buildGo127Module {
   pname = "wings";
   inherit version;
-  go = go_1_27;
 
   src = fetchFromGitHub {
     owner = "pelican";
