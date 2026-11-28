@@ -23,6 +23,9 @@ jobs:
       - name: Test release selection
         run: bash tests/test-release-selection.sh
 
+      - name: Refresh Nixpkgs lockfile
+        run: nix flake update nixpkgs
+
       - name: Run update script
         run: bash update.sh
 
@@ -58,15 +61,19 @@ jobs:
 
           branch="auto-update/$(date +%Y-%m-%d)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git checkout -b "$branch"
-          git add lib/
-          git commit -m "chore: update panel to ${{ steps.versions.outputs.panel }}, wings to ${{ steps.versions.outputs.wings }}"
+          git add lib/ flake.lock
+          subject="chore: update panel to ${{ steps.versions.outputs.panel }}, wings to ${{ steps.versions.outputs.wings }}"
+          if ! git diff --cached --quiet -- flake.lock; then
+            subject="$subject, nixpkgs"
+          fi
+          git commit -m "$subject"
           git push origin "$branch"
 
           build_line="**Build:** ✅ passing"
 
           url=$(gh pr create \
-            --title "chore: update panel ${{ steps.versions.outputs.panel }}, wings ${{ steps.versions.outputs.wings }}" \
-            --body "Automated weekly update via update.sh.
+            --title "$subject" \
+            --body "Automated weekly update via update.sh. The Nixpkgs lockfile is refreshed on each run.
 
           $build_line" \
             --base main \

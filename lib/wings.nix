@@ -1,5 +1,6 @@
 {
   buildGoModule,
+  go_1_27,
   lib,
   fetchFromGitHub,
 }:
@@ -11,6 +12,7 @@ in
 buildGoModule {
   pname = "wings";
   inherit version;
+  go = go_1_27;
 
   src = fetchFromGitHub {
     owner = "pelican";
