@@ -154,7 +154,7 @@ in
           try_files $uri $uri/ /index.php?$query_string;
         '';
 
-        locations."~ \.php$".extraConfig = ''
+        locations."~ \\.php$".extraConfig = ''
           include ${pkgs.nginx}/conf/fastcgi.conf;
           fastcgi_pass unix:${config.services.phpfpm.pools.${cfg.phpfpm.poolName}.socket};
         '';
