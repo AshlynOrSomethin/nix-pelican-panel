@@ -12,12 +12,12 @@
 }:
 
 let
-  version = "1.0.0-rc.5";
+  version = "1.0.0";
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     rev = "v${version}";
-    sha256 = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
+    sha256 = "sha256-7NXqwQ1LDf5LCrmewV2y5+yFSQTtolH9O80SKqmTtF0=";
   };
   phpOut = import ./pelican-panel-php.nix {
     inherit

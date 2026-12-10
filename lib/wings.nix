@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "1.0.0-rc.4";
+  version = "1.0.0";
 in
 
 # Wings releases require Go 1.27.4; nixos-26.05's default builder uses Go 1.26.
@@ -17,7 +17,7 @@ buildGo127Module {
     owner = "pelican";
     repo = "wings";
     rev = "v${version}";
-    sha256 = "sha256-oyBzRi//ljWRMhMpjDr569yTR2XJqtIxoLFCCTvu0Y8=";
+    sha256 = "sha256-jKaeOOVPFRfEAczSiHp/Klqk3rBWp6joxT84n5i36xc=";
   };
 
   vendorHash = "sha256-DqXKoi8uw5dbpK7tsu2qWq/kFG09SMX0HYhlE5JZng8=";
