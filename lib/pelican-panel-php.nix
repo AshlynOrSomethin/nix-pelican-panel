@@ -23,7 +23,7 @@ let
   );
   pname = "pelican-panel-php";
   composerLock = "$src/composer.lock";
-  vendorHash = "sha256-8uEQzAkaqjnO0j27pUK6We4zMc0Pv7Y87gmJSeym3l8=";
+  vendorHash = "sha256-TfWu7uESpoKL/Phr8IybhHDoo5OQfREwbt1PqEHjoLk=";
 in
 
 pkgs.php.buildComposerProject {
